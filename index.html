@@ -240,5 +240,91 @@ setInterval(()=>{if(!on)return;const t=new Date(),now=String(t.getHours()).padSt
 [...$('times').children].forEach(r=>{const x=r.textContent,m=x.match(/\d\d:\d\d/);if(m&&m[0]===now&&/ፈጅር|ዙህር|ዐስር|መግሪብ|ዒሻ/.test(x)&&last!==t.toDateString()+now){last=t.toDateString()+now;ring()}})},15000);
 })();
 </script>
+<style id="cream">
+:root.day,:root.day:not([data-theme="light"]),:root.day[data-theme="dark"]{--bg:#f5f1e6;--ink:#1d2b25;--soft:#66706a;--card:#fffef9;--bead:#d9d3c2;--on:#0f5a46;--gold:#96660f;color-scheme:light}
+:root.day body{background:var(--bg)}
+main{max-width:30rem}
+h1{background:linear-gradient(160deg,#0f5a46,#0a3d30);color:#fff;margin:-1rem -1rem 1rem;padding:1.2rem 1rem;border-radius:0 0 1.8rem 1.8rem;text-align:start;font-size:1.45rem}
+h1::before{color:#f1d68a;font-size:1.3rem;text-align:center}
+#tools{display:flex;gap:.5rem;justify-content:flex-end;margin-bottom:.8rem}
+#tools button{min-width:3rem;border-radius:1rem}
+#hello{background:var(--card);border-radius:1.2rem;padding:.8rem;color:var(--ink)}
+:root.day #menu a,:root.day .aya,:root.day #tap{background:var(--card);border:1px solid #e3dcc8;box-shadow:0 .25rem .9rem #5a4a2015}
+:root.day #menu a[href="#salat"]{border:2px solid #d5a84b;background:#fdf3df}
+:root.day #menu a[href="#tasbih"]{background:#e3f0f5;border-color:#2b6f87}
+:root.day #menu a[href="#dua"]{background:#fae7e1;border-color:#a9452f}
+:root.day #bar{background:#fffef9f2;border-color:#e3dcc8}
+:root.day #bar a[aria-current="page"]{color:#fff}
+h2{text-align:start;font-size:1.15rem;border-inline-start:4px solid var(--on);padding-inline-start:.6rem}
+details{padding:0;overflow:hidden;background:var(--card);border-radius:1rem}
+summary{background:#0f5a46;color:#fff;padding:1rem;text-align:start}
+details>div,details>p{padding:0 1rem}
+.names div{padding:.7rem .2rem}
+</style>
+<script>
+(()=>{const r=document.documentElement,get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let size=+get('size')||100,day=get('mode')!=='night';
+const t=document.createElement('div');t.id='tools';
+const apply=()=>{r.style.fontSize=size+'%';r.classList.toggle('day',day);set('size',size);set('mode',day?'day':'night')};
+[['A−','ፊደል አሳንስ',()=>size=Math.max(85,size-10)],['A+','ፊደል አተልቅ',()=>size=Math.min(145,size+10)],['🌙','ቀን ወይም ማታ',()=>day=!day]].forEach(([x,l,f])=>{const b=document.createElement('button');b.textContent=x;b.ariaLabel=l;b.onclick=()=>{f();apply()};t.append(b)});
+document.querySelector('h1').after(t);apply()})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
+<style id="mushaf">
+#ayat+input~div.mushaf,div.mushaf{direction:rtl;text-align:justify;text-align-last:center;background:var(--card);border:3px double var(--gold);border-radius:.8rem;padding:1rem .8rem;margin-top:.8rem}
+.mushaf .aya,:root.day .mushaf .aya{display:inline;background:none;border:0;box-shadow:none;padding:0;margin:0}
+.mushaf .aya small,.mushaf .aya button{display:none}
+.mushaf .aya .ar{display:inline;font-family:'Amiri Quran',Amiri,serif;font-weight:400;font-size:1.65rem;line-height:2.5;margin:0;color:var(--ink);cursor:pointer}
+.mushaf .aya .ar::after{content:" ۝" attr(data-n) " ";color:var(--gold)}
+.mushaf .aya.now .ar{background:#3fd6ac40}
+.mushaf .head{display:block;text-align:center;font:400 1.5rem/2.2 'Amiri Quran',Amiri,serif;color:var(--gold)}
+</style>
+<script>
+(()=>{const find=document.querySelector('#quran input[type=search]'),list=find.nextElementSibling.nextElementSibling,sel=document.getElementById('sura');
+let on=true,basmala='';fetch('quran.json').then(r=>r.json()).then(j=>{basmala=j[0][1][0];paint()}).catch(()=>{});
+const b=document.createElement('button');b.style.marginInlineStart='.5rem';find.nextElementSibling.after(b);b.after(list);
+function paint(){b.textContent=on?'🔖 አንቀጽ በአንቀጽ (ዕልባት)':'📖 ሙስሐፍ';
+const cards=[...list.querySelectorAll('.aya')];
+const whole=cards.length&&!find.value&&cards.every((c,i)=>c.dataset.v==i&&c.dataset.s===cards[0].dataset.s);
+list.classList.toggle('mushaf',!!(on&&whole));
+list.querySelectorAll('.head').forEach(x=>x.remove());
+cards.forEach(c=>{const t=c.querySelector('.ar');t.dataset.n=(+c.dataset.v+1).toLocaleString('ar-EG');t.onclick=()=>{if(list.classList.contains('mushaf'))c.querySelector('button').click()}});
+if(on&&whole&&basmala){const s=+cards[0].dataset.s;if(s!==0&&s!==8){const h=document.createElement('div');h.className='head';h.textContent=basmala;list.prepend(h)}}}
+b.onclick=()=>{on=!on;paint()};
+new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>!n.classList||!n.classList.contains('head'))))paint()}).observe(list,{childList:true});paint()})();
+</script>
+<style id="surah-list">
+#quran.listing>:not(#index){display:none!important}
+#quran:not(.listing)>#index,#quran>h2,#sura{display:none!important}
+#index .row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+#index input{font:inherit;width:100%;padding:.7rem;text-align:center;border-radius:1rem;border:1px solid #9dbfa8;background:var(--card);color:var(--ink)}
+#index button{width:100%;margin:.4rem 0;border-radius:1rem}
+.sr{display:flex;align-items:center;gap:.8rem;text-align:start;border-radius:0!important;margin:0!important;border:0;border-bottom:2px solid #8884!important;padding:.8rem .4rem!important}
+.sr i{font-style:normal;font-weight:700;width:2.6rem;height:2.6rem;border-radius:50%;background:#3d7a4a22;display:grid;place-items:center;flex:none}
+.sr span{flex:1}.sr small{display:block;color:var(--soft)}
+.sr b{font:700 1.6rem Amiri,serif;color:var(--on)}
+.mushaf .frame{display:block;text-align:center;font:700 1.6rem/2.4 Amiri,serif;border:3px double #3d7a4a;outline:1px solid #3d7a4a;outline-offset:3px;border-radius:.4rem;margin:.2rem 0 .8rem;background:radial-gradient(circle at 8% 50%,transparent .7rem,#3d7a4a 0 .8rem,transparent 0),radial-gradient(circle at 92% 50%,transparent .7rem,#3d7a4a 0 .8rem,transparent 0)}
+div.mushaf{border:0!important}
+</style>
+<script>
+(()=>{const q=document.getElementById('quran'),sel=document.getElementById('sura'),find=q.querySelector('input[type=search]');
+const am='አል-ፋቲሓ,አል-በቀራህ,ኣሊ-ዒምራን,አን-ኒሳእ,አል-ማኢዳህ,አል-አንዓም,አል-አዕራፍ,አል-አንፋል,አት-ተውባህ,ዩኑስ,ሁድ,ዩሱፍ,አር-ረዕድ,ኢብራሂም,አል-ሒጅር,አን-ነሕል,አል-ኢስራእ,አል-ከህፍ,መርየም,ጣሀ,አል-አንቢያእ,አል-ሐጅ,አል-ሙእሚኑን,አን-ኑር,አል-ፉርቃን,አሽ-ሹዐራእ,አን-ነምል,አል-ቀሶስ,አል-ዐንከቡት,አር-ሩም,ሉቅማን,አስ-ሰጅዳህ,አል-አሕዛብ,ሰበእ,ፋጢር,ያሲን,አስ-ሷፍፋት,ሷድ,አዝ-ዙመር,ጋፊር,ፉሲለት,አሽ-ሹራ,አዝ-ዙኽሩፍ,አድ-ዱኻን,አል-ጃሢያህ,አል-አሕቃፍ,ሙሐመድ,አል-ፈትሕ,አል-ሑጁራት,ቃፍ,አዝ-ዛሪያት,አጥ-ጡር,አን-ነጅም,አል-ቀመር,አር-ረሕማን,አል-ዋቂዓህ,አል-ሐዲድ,አል-ሙጃደላህ,አል-ሐሽር,አል-ሙምተሒናህ,አስ-ሶፍ,አል-ጁሙዓህ,አል-ሙናፊቁን,አት-ተጋቡን,አጥ-ጦላቅ,አት-ተሕሪም,አል-ሙልክ,አል-ቀለም,አል-ሓቃህ,አል-መዓሪጅ,ኑሕ,አል-ጂን,አል-ሙዘሚል,አል-ሙደሢር,አል-ቂያማህ,አል-ኢንሳን,አል-ሙርሰላት,አን-ነበእ,አን-ናዚዓት,ዐበሰ,አት-ተክዊር,አል-ኢንፊጣር,አል-ሙጠፊፊን,አል-ኢንሺቃቅ,አል-ቡሩጅ,አጥ-ጣሪቅ,አል-አዕላ,አል-ጋሺያህ,አል-ፈጅር,አል-በለድ,አሽ-ሸምስ,አል-ለይል,አድ-ዱሓ,አሽ-ሸርሕ,አት-ቲን,አል-ዐለቅ,አል-ቀድር,አል-በይናህ,አዝ-ዘልዘላህ,አል-ዓዲያት,አል-ቃሪዓህ,አት-ተካሡር,አል-ዐስር,አል-ሁመዛህ,አል-ፊል,ቁረይሽ,አል-ማዑን,አል-ከውሠር,አል-ካፊሩን,አን-ነስር,አል-መሰድ,አል-ኢኽላስ,አል-ፈለቅ,አን-ናስ'.split(',');
+const out=find.nextElementSibling;const reader=()=>q.querySelector('.aya')?.parentNode;
+const el=(t,h)=>{const e=document.createElement(t);e.innerHTML=h;return e};
+const idx=el('div','<button id="cont"></button><div class="row"><input id="ns" type="number" inputmode="numeric" placeholder="ሱራ #"><input id="na" type="number" inputmode="numeric" placeholder="አያ #"></div><button id="go">ሂድ</button><button id="sf">🔍 ፈልግ</button><div id="rows"></div>');idx.id='index';q.prepend(idx);
+const back=el('button','‹ የሱራ ዝርዝር');q.insertBefore(back,idx.nextSibling);
+const last=()=>{try{return JSON.parse(localStorage.getItem('last'))||[0,0]}catch(e){return[0,0]}};
+const listing=on=>{q.classList.toggle('listing',on);if(on){const [s,a]=last();document.getElementById('cont').textContent='📖 ማንበብ ቀጥል፦ '+am[s]+' · አያ '+(a+1);q.querySelectorAll('audio').forEach(x=>x.pause())}scrollTo(0,0)};
+function open(s,a){if(!(s>=0&&s<114))return;if(!sel.options.length){setTimeout(()=>open(s,a),200);return}listing(false);sel.value=s;sel.dispatchEvent(new Event('change'));
+setTimeout(()=>q.querySelector('.aya[data-s="'+s+'"][data-v="'+a+'"]')?.scrollIntoView({block:a?'center':'end'}),500);setTimeout(()=>{if(!a)scrollTo(0,0)},550)}
+let J;fetch('quran.json').then(r=>r.json()).then(j=>{J=j;j.forEach((x,i)=>{const b=el('button','<i>'+(i+1)+'</i><span>'+am[i]+'<small>'+x[1].length+' አያዎች</small></span><b lang="ar">'+x[0]+'</b>');b.className='sr';b.onclick=()=>open(i,0);document.getElementById('rows').append(b)});frame()}).catch(()=>document.getElementById('rows').textContent='ኢንተርኔት አብርተው እንደገና ይሞክሩ');
+document.getElementById('cont').onclick=()=>open(...last());
+document.getElementById('go').onclick=()=>open(document.getElementById('ns').value-1,Math.max(0,document.getElementById('na').value-1));
+document.getElementById('sf').onclick=()=>{listing(false);find.focus()};back.onclick=()=>listing(true);
+function frame(){const m=q.querySelector('div.mushaf');if(!J||!m||m.querySelector('.frame'))return;const f=el('div','');f.className='head frame';f.textContent='سورة '+J[+m.querySelector('.aya').dataset.s][0];m.prepend(f)}
+new MutationObserver(()=>frame()).observe(q,{childList:true,subtree:true});
+let w;addEventListener('scroll',()=>{clearTimeout(w);w=setTimeout(()=>{if(location.hash!=='#quran'||q.classList.contains('listing')||find.value)return;const c=[...q.querySelectorAll('.aya')].find(c=>c.getBoundingClientRect().bottom>120);if(c)try{localStorage.setItem('last',JSON.stringify([+c.dataset.s,+c.dataset.v]))}catch(e){}},400)});
+addEventListener('hashchange',()=>{if(location.hash==='#quran')listing(true)});listing(true)})();
+</script>
 </body>
 </html>
