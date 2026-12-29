@@ -49,7 +49,9 @@ details{border:1px solid #ffffff14;text-align:center}
 button{border-color:#ffffff1a}
 #tap{background:radial-gradient(circle at 50% 35%,#1d6256,var(--card));border:3px solid var(--gold);box-shadow:0 0 3rem #3fd6ac55}
 </style>
-</head>
+<style id="pro">#ayat{display:none}.field{font:inherit;width:100%;padding:.8rem 1rem;margin:.8rem 0;border-radius:1rem;border:1px solid var(--on);background:var(--card);color:var(--ink)}
+.aya{background:linear-gradient(160deg,#12413a,var(--card));border:1px solid #eac46b33;border-radius:1.4rem;padding:1rem;margin:.8rem 0;box-shadow:0 .5rem 1.5rem #0006}.aya .ar{font-size:1.8rem;line-height:2.3;color:var(--ink)}.aya small{color:var(--gold)}.aya button{margin:.3rem;min-width:3rem}.aya.now{border-color:var(--on);box-shadow:0 0 2rem #3fd6ac66}
+.names{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;direction:rtl;margin-top:.8rem}.names div{font:700 1.25rem Amiri,serif;color:var(--gold);border:1px solid #eac46b40;border-radius:1rem;padding:.7rem .2rem}.names small{display:block;font-size:.7rem;color:var(--soft)}</style></head>
 <body>
 <main>
 <h1>ተስቢህ እና ዚክር</h1>
@@ -199,6 +201,44 @@ let cur=-1;const set=()=>{const n=+(sel.value||0)+1;if(n===cur||!sel.options.len
 sel.addEventListener('change',set);new MutationObserver(()=>setTimeout(set,0)).observe(document.getElementById('ayat'),{childList:true});
 a.onerror=()=>m.textContent='ድምፁ አልተከፈተም፤ ኢንተርኔትዎን ያረጋግጡ';a.onplaying=()=>m.textContent='ቂርአት፦ ሚሻሪ አል-ዐፋሲ';
 addEventListener('hashchange',()=>{if(location.hash!=='#quran')a.pause()})})();
+</script>
+<script>
+(()=>{const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const sel=$('sura'),old=$('ayat'),find=el('input','field'),marksBtn=el('button','','⭐ ዕልባቶች'),list=el('div'),player=new Audio();
+find.type='search';find.placeholder='በአረብኛ ቃል ወይም 2:255 ይፈልጉ';old.before(find,marksBtn,list);
+let Q,playing=null,marks=get('marks',[]);
+const data=()=>Q?Promise.resolve(Q):fetch('quran.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>Q=j);
+const norm=s=>s.replace(/\u0670/g,'ا').replace(/[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا');
+const stop=()=>{player.pause();if(playing)playing.classList.remove('now');playing=null};
+function play(card){if(playing===card){stop();return}stop();document.querySelectorAll('audio').forEach(a=>a.pause());
+const s=+card.dataset.s,v=+card.dataset.v;const n=Q.slice(0,s).reduce((t,x)=>t+x[1].length,0)+v+1;
+playing=card;card.classList.add('now');player.src='https://cdn.islamic.network/quran/audio/128/ar.alafasy/'+n+'.mp3';player.play().catch(()=>{stop();alert('ድምፁ አልተከፈተም፤ ኢንተርኔትዎን ያረጋግጡ')});card.scrollIntoView({block:'center',behavior:'smooth'})}
+player.onended=()=>{const nx=playing&&playing.nextElementSibling;stop();if(nx&&nx.dataset.s)play(nx)};
+function card(s,v){const c=el('article','aya'),k=s+':'+v,t=el('div','ar',Q[s][1][v]),p=el('button','','▶'),m=el('button','',marks.includes(k)?'★':'☆');
+c.dataset.s=s;c.dataset.v=v;t.lang='ar';t.dir='rtl';p.ariaLabel='አዳምጥ';m.ariaLabel='ዕልባት';p.onclick=()=>play(c);
+m.onclick=()=>{marks=marks.includes(k)?marks.filter(x=>x!==k):[...marks,k];set('marks',marks);m.textContent=marks.includes(k)?'★':'☆'};
+c.append(el('small','',(s+1)+'. '+Q[s][0]+' · '+(v+1)),t,p,m);return c}
+const show=items=>{stop();list.replaceChildren(...items.map(([s,v])=>card(s,v)));if(!items.length)list.textContent='ምንም አልተገኘም'};
+const sura=()=>data().then(()=>{const s=+sel.value||0;find.value='';show(Q[s][1].map((_,v)=>[s,v]))});
+sel.addEventListener('change',sura);new MutationObserver(sura).observe(old,{childList:true,characterData:true,subtree:true});
+marksBtn.onclick=()=>data().then(()=>show(marks.map(k=>k.split(':').map(Number))));
+let wait;find.oninput=()=>{clearTimeout(wait);wait=setTimeout(()=>data().then(()=>{const x=find.value.trim();if(!x){sura();return}
+const r=x.match(/^(\d+)\s*[:፡]\s*(\d+)$/);if(r){const s=r[1]-1,v=r[2]-1;show(Q[s]&&Q[s][1][v]?[[s,v]]:[]);return}
+const n=norm(x),out=[];Q.forEach((su,s)=>su[1].forEach((a,v)=>{if(out.length<50&&norm(a).includes(n))out.push([s,v])}));show(out)}),350)};
+addEventListener('hashchange',()=>{if(location.hash!=='#quran')stop()});
+
+const names='الرحمن الرحيم الملك القدوس السلام المؤمن المهيمن العزيز الجبار المتكبر الخالق البارئ المصور الغفار القهار الوهاب الرزاق الفتاح العليم القابض الباسط الخافض الرافع المعز المذل السميع البصير الحكم العدل اللطيف الخبير الحليم العظيم الغفور الشكور العلي الكبير الحفيظ المقيت الحسيب الجليل الكريم الرقيب المجيب الواسع الحكيم الودود المجيد الباعث الشهيد الحق الوكيل القوي المتين الولي الحميد المحصي المبدئ المعيد المحيي المميت الحي القيوم الواجد الماجد الواحد الأحد الصمد القادر المقتدر المقدم المؤخر الأول الآخر الظاهر الباطن الوالي المتعالي البر التواب المنتقم العفو الرؤوف مالك_الملك ذو_الجلال_والإكرام المقسط الجامع الغني المغني المانع الضار النافع النور الهادي البديع الباقي الوارث الرشيد الصبور'.split(' ');
+const d=el('details'),g=el('div','names');d.append(el('summary','','99ኙ የአላህ ስሞች'),g);names.forEach((n,i)=>{const b=el('div','',n.replace(/_/g,' '));b.lang='ar';b.append(el('small','',i+1));g.append(b)});$('dua').prepend(d);
+
+const box=el('div'),btn=el('button','',''),note=el('p','','አዛኑ የሚሰማው አፑ ክፍት ሲሆን ብቻ ነው።');let on=get('adhan',false),last='',ctx;
+const label=()=>btn.textContent=on?'🔔 አዛን ማስታወሻ፦ በርቷል':'🔕 አዛን ማስታወሻ፦ ጠፍቷል';
+function ring(){const a=new Audio('adhan.mp3');a.play().catch(()=>{if(!ctx)return;[0,.6,1.2].forEach(t=>{const o=ctx.createOscillator(),v=ctx.createGain();o.frequency.value=660;v.gain.setValueAtTime(.3,ctx.currentTime+t);v.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t+.5);o.connect(v);v.connect(ctx.destination);o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+.5)})});navigator.vibrate&&navigator.vibrate([500,200,500])}
+const wake=()=>{try{ctx=ctx||new AudioContext();ctx.resume()}catch(e){}};addEventListener('click',wake,{once:true});
+btn.onclick=()=>{on=!on;set('adhan',on);label();if(on){wake();ring()}};label();box.append(btn,note);$('salat').prepend(box);
+setInterval(()=>{if(!on)return;const t=new Date(),now=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+[...$('times').children].forEach(r=>{const x=r.textContent,m=x.match(/\d\d:\d\d/);if(m&&m[0]===now&&/ፈጅር|ዙህር|ዐስር|መግሪብ|ዒሻ/.test(x)&&last!==t.toDateString()+now){last=t.toDateString()+now;ring()}})},15000);
+})();
 </script>
 </body>
 </html>
