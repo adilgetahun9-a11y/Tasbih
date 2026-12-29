@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f6b6e">
+<meta name="theme-color" content="#06201d">
 <title>ተስቢህ እና ዚክር</title>
 <meta name="claude:search" content="An Amharic Islamic tasbih counter with five short dhikr in Arabic, with pronunciation and meaning. Tap the large round button to count along a ring of beads. Also known as a digital misbaha.">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Noto+Sans+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
@@ -30,12 +30,32 @@ circle{fill:var(--bead)}circle.on{fill:var(--on)}
 #tap{position:absolute;inset:14%;border-radius:50%;font-size:4rem;font-weight:700;touch-action:manipulation;user-select:none}
 #tap:active{transform:scale(.97)}
 </style>
+<style id="modern">
+:root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#06201d;--ink:#f2f7f4;--soft:#a9c4bc;--card:#0e322d;--bead:#1f4a43;--on:#3fd6ac;--gold:#eac46b;color-scheme:dark}
+body{min-height:100vh;background:radial-gradient(120% 60% at 50% 0,#135047 0,var(--bg) 70%) fixed,var(--bg)}
+h1{font-size:1.6rem;margin:1rem 0 1.4rem}
+h1::before{content:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";display:block;font:700 1.7rem/2 Amiri,serif;color:var(--gold)}
+#menu{grid-template-columns:1fr 1fr}
+#menu a{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.5rem;min-height:8.5rem;margin:0;border:1px solid #ffffff1a;border-radius:1.5rem;background:linear-gradient(160deg,#164a42,var(--card));font-size:1.05rem}
+#menu a::before{font-size:2.4rem;line-height:1}
+#menu a[href="#salat"]{grid-column:1/-1;order:-1;border-color:var(--gold);border-radius:6rem 6rem 1.5rem 1.5rem;min-height:11rem}
+#menu a[href="#salat"]::before{content:"🕌";font-size:3.5rem}
+#menu a[href="#tasbih"]::before{content:"📿"}
+#menu a[href="#dua"]::before{content:"🤲"}
+#menu a[href="#tips"]{grid-column:1/-1;min-height:6.5rem}
+#menu a[href="#tips"]::before{content:"💡"}
+#times p{display:flex;justify-content:space-between;background:var(--card);border-radius:1rem;padding:.9rem 1rem;margin:.5rem 0}
+details{border:1px solid #ffffff14;text-align:center}
+button{border-color:#ffffff1a}
+#tap{background:radial-gradient(circle at 50% 35%,#1d6256,var(--card));border:3px solid var(--gold);box-shadow:0 0 3rem #3fd6ac55}
+</style>
 </head>
 <body>
 <main>
 <h1>ተስቢህ እና ዚክር</h1>
-<div id="menu" style="display:grid;gap:.8rem"><a href="#tasbih">ተስቢህ</a><a href="#dua">ዱዓ</a><a href="#tips">ምክር</a></div>
+<div id="menu" style="display:grid;gap:.8rem"><a href="#tasbih">ተስቢህ</a><a href="#dua">ዱዓ</a><a href="#tips">ምክር</a><a href="#salat">ሶላት ሰዓት እና ቂብላ</a></div>
 <a id="back" href="#menu">ወደ ማውጫ ተመለስ</a>
+<div id="salat"><h2>የሶላት ሰዓት</h2><button id="loc">ያለሁበትን ቦታ ተጠቀም</button><p id="place"></p><div id="times"></div><h2>ቂብላ</h2><p id="qibla"></p><p>ሰዓቱ የተሰላ ግምት ነው (Muslim World League)፤ በአካባቢዎ መስጂድ ያረጋግጡ።</p></div>
 <section id="tips" style="background:var(--card);border-radius:1rem;padding:1rem;margin-bottom:1rem"><h2 style="font-size:1.1rem;margin:0">ምክር</h2><p id="tip" style="color:var(--ink)" aria-live="polite"></p><p id="ref"></p><button id="next" style="border-color:var(--on)">ሌላ ምክር</button></section>
 <div id="tasbih"><nav id="nav"></nav>
 <div class="ar" id="ar" lang="ar" dir="rtl"></div>
@@ -75,7 +95,11 @@ const T=[
 ['ለወላጆችህ መልካም ሁን፤ በቁጣም አትናገራቸው።','ቁርኣን 17:23'],
 ['ለሰዎች መልካም ነገር ተናገር።','ቁርኣን 2:83'],
 ['ከሐሜትና ከመጥፎ ጥርጣሬ ራቅ።','ቁርኣን 49:12'],
-['ኃጢአት ብትሰራም ከአላህ እዝነት ተስፋ አትቁረጥ።','ቁርኣን 39:53']];
+['ኃጢአት ብትሰራም ከአላህ እዝነት ተስፋ አትቁረጥ።','ቁርኣን 39:53'],
+['አላህ ነፍስን ከችሎታዋ በላይ አያስገድድም።','ቁርኣን 2:286'],
+['በአላህ የሚመካ እርሱ ይበቃዋል።','ቁርኣን 65:3'],
+['በበጎና አላህን በመፍራት ተጋገዙ።','ቁርኣን 5:2'],
+['ቃል ኪዳናችሁን ሙሉ።','ቁርኣን 17:34']];
 let t=Math.floor(Date.now()/864e5)%T.length;
 const tip=()=>{$('tip').textContent=T[t][0];$('ref').textContent=T[t][1]};
 $('next').onclick=()=>{t=(t+1)%T.length;tip()};tip();
@@ -84,12 +108,97 @@ $('next').onclick=()=>{t=(t+1)%T.length;tip()};tip();
 ["ከመብላት በፊት","بِسْمِ اللَّهِ","በአላህ ስም"],
 ["ዕውቀት ለመጨመር","رَبِّ زِدْنِي عِلْمًا","ጌታዬ ሆይ ዕውቀትን ጨምርልኝ"],
 ["ለወላጆች","رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا","ጌታዬ ሆይ በሕፃንነቴ እንዳሳደጉኝ እዘንላቸው"],
-["ለዱንያና ለአኼራ","رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","ጌታችን ሆይ በቅርቢቱ ዓለም መልካምን፣ በመጨረሻይቱም መልካምን ስጠን፤ ከእሳትም ቅጣት ጠብቀን"]]
+["ለዱንያና ለአኼራ","رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","ጌታችን ሆይ በቅርቢቱ ዓለም መልካምን፣ በመጨረሻይቱም መልካምን ስጠን፤ ከእሳትም ቅጣት ጠብቀን"],
+["ከቤት ሲወጡ","بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ","በአላህ ስም፣ በአላህ ተመካሁ"],
+["ከምግብ በኋላ","الْحَمْدُ لِلَّهِ","ምስጋና ለአላህ ይገባው"],
+["በጭንቅ ጊዜ","حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ","አላህ በቂያችን ነው፤ ምን ያምር መጠጊያ"],
+["ነገር እንዲገራልዎ","رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي","ጌታዬ ሆይ ደረቴን አስፋልኝ፤ ነገሬንም አግራልኝ"]]
+.concat([
+["ከቤት ሲወጡ","بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ","በአላህ ስም፣ በአላህ ተመካሁ፤ ከአላህ በስተቀር ኃይልም ብልሃትም የለም"],
+["ከምግብ በኋላ","الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ","ያለኔ ብልሃትና ኃይል ይህን ላበላኝና ለሰጠኝ አላህ ምስጋና ይገባው"],
+["መስጂድ ሲገቡ","اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ","አላህ ሆይ የእዝነትህን በሮች ክፈትልኝ"],
+["ከመስጂድ ሲወጡ","اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ","አላህ ሆይ ከችሮታህ እለምንሃለሁ"],
+["ነገር እንዲገራ","رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي","ጌታዬ ሆይ ደረቴን አስፋልኝ፣ ነገሬንም አግራልኝ"],
+["ሲጓዙ","سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ","ይህን ያገራልን ጌታ ጥራት ይገባው፤ እኛ የምንችለው አልነበረም"]])
 .forEach(d=>{const e=document.createElement('details');e.innerHTML='<summary>'+d[0]+'</summary><div class="ar" lang="ar" dir="rtl">'+d[1]+'</div><p>'+d[2]+'</p>';$('duas').append(e)});
 draw();
-function page(){const h=location.hash.slice(1),p=['tasbih','dua','tips'].includes(h)?h:'menu';['menu','tasbih','dua','tips'].forEach(i=>$(i).hidden=i!==p);$('menu').style.display=p==='menu'?'grid':'none';$('back').hidden=p==='menu';scrollTo(0,0)}
+function page(){const h=location.hash.slice(1),p=['tasbih','dua','tips','salat'].includes(h)?h:'menu';['menu','tasbih','dua','tips','salat'].forEach(i=>$(i).hidden=i!==p);$('menu').style.display=p==='menu'?'grid':'none';$('back').hidden=p==='menu';scrollTo(0,0)}
 addEventListener('hashchange',page);page();
+/*calc*/
+const R=Math.PI/180,fix=(a,n)=>a-n*Math.floor(a/n);
+function calc(lat,lng,tz,date){
+const d=Date.UTC(date.getFullYear(),date.getMonth(),date.getDate(),12)/864e5+2440587.5-2451545-lng/360;
+const g=(357.529+.98560028*d)*R,q=fix(280.459+.98564736*d,360),L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=(23.439-.00000036*d)*R;
+const ra=fix(Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R/15,24),dec=Math.asin(Math.sin(e)*Math.sin(L));
+const noon=12+tz-lng/15-(fix(q/15-ra+12,24)-12);
+const T=a=>Math.acos((Math.sin(a*R)-Math.sin(lat*R)*Math.sin(dec))/(Math.cos(lat*R)*Math.cos(dec)))/R/15;
+const asr=Math.atan(1/(1+Math.tan(Math.abs(lat*R-dec))))/R;
+return [noon-T(-18),noon-T(-.833),noon,noon+T(asr),noon+T(-.833),noon+T(-17)]}
+const qib=(lat,lng)=>{const k=21.4225*R,x=(39.8262-lng)*R;return fix(Math.atan2(Math.sin(x),Math.cos(lat*R)*Math.tan(k)-Math.sin(lat*R)*Math.cos(x))/R,360)};
+/*end*/
+function show(lat,lng,tz,name){$('place').textContent=name;
+const t=calc(lat,lng,tz,new Date());
+$('times').innerHTML=['ፈጅር','የፀሐይ መውጫ','ዙህር','ዐስር','መግሪብ','ዒሻ'].map((n,i)=>{const m=Math.round(t[i]*60),s=isNaN(m)?'—':String(fix(Math.floor(m/60),24)).padStart(2,'0')+':'+String(fix(m,60)).padStart(2,'0');return '<p style="display:flex;justify-content:space-between"><b>'+n+'</b><span>'+s+'</span></p>'}).join('');
+$('qibla').textContent='ከሰሜን ወደ ቀኝ (በሰዓት አቅጣጫ) '+Math.round(qib(lat,lng))+'°'}
+const addis=note=>show(9.03,38.74,3,note+'አዲስ አበባ');
+addis('');
+$('loc').onclick=()=>{if(!navigator.geolocation)return addis('ቦታ ማግኘት አልተቻለም፤ የሚታየው፦ ');$('place').textContent='ቦታዎን በመፈለግ ላይ…';navigator.geolocation.getCurrentPosition(p=>show(p.coords.latitude,p.coords.longitude,-new Date().getTimezoneOffset()/60,'ያሉበት ቦታ'),()=>addis('ፈቃድ አልተሰጠም ወይም ቦታ አልተገኘም፤ የሚታየው፦ '))};
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+<style id="modern2">
+body{padding-bottom:6rem}
+#back{display:none!important}
+#bar{position:fixed;left:.7rem;right:.7rem;bottom:calc(.7rem + env(safe-area-inset-bottom,0px));max-width:25rem;margin:auto;display:flex;padding:.4rem;border-radius:2rem;background:#0b2b27e6;backdrop-filter:blur(12px);border:1px solid #ffffff1f;z-index:5}
+#bar a{flex:1;color:var(--soft);text-decoration:none;font-size:.75rem;padding:.35rem 0;border-radius:1.5rem}
+#bar a span{display:block;font-size:1.35rem}
+#bar a[aria-current="page"]{background:var(--on);color:#06201d;font-weight:700}
+#hello{margin:-.8rem 0 1rem}
+#salat,#tasbih,#dua,#tips{animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<nav id="bar" aria-label="ማውጫ"><a href="#menu"><span>🏠</span>ዋና</a><a href="#salat"><span>🕌</span>ሶላት</a><a href="#tasbih"><span>📿</span>ተስቢህ</a><a href="#dua"><span>🤲</span>ዱዓ</a><a href="#tips"><span>💡</span>ምክር</a></nav>
+<script>
+(()=>{const p=document.createElement('p');p.id='hello';p.textContent='አሰላሙ ዓለይኩም';document.querySelector('h1').after(p);
+const mark=()=>{const h=location.hash||'#menu';document.querySelectorAll('#bar a').forEach(a=>a.getAttribute('href')===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));p.hidden=h!=='#menu'};
+addEventListener('hashchange',mark);mark();
+document.getElementById('tap').addEventListener('click',()=>navigator.vibrate&&navigator.vibrate(15))})();
+</script>
+<script>
+(()=>{const el=(t,h)=>{const e=document.createElement(t);e.innerHTML=h;return e};
+try{document.getElementById('hello').append(el('small','<br>'+new Intl.DateTimeFormat('am-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date())))}catch(e){}
+const box=el('div','<h2>የዛሬ ሶላት መከታተያ</h2>'),day=new Date().toDateString();let done=[];
+try{const s=JSON.parse(localStorage.getItem('track'));if(s&&s.day===day)done=s.done}catch(e){}
+const sum=el('p','');const show=()=>sum.textContent=done.length+' ከ 5 ተሰግዷል';
+['ፈጅር','ዙህር','ዐስር','መግሪብ','ዒሻ'].forEach(n=>{const b=el('button',n);b.setAttribute('aria-pressed',done.includes(n));b.style.margin='.25rem';
+b.onclick=()=>{done=done.includes(n)?done.filter(x=>x!==n):[...done,n];b.setAttribute('aria-pressed',done.includes(n));show();try{localStorage.setItem('track',JSON.stringify({day,done}))}catch(e){}};box.append(b)});
+show();box.append(sum);document.getElementById('salat').append(box);
+const q=document.getElementById('dua');q.append(el('h2','አጫጭር ሱራዎች'));
+[['አል-ፋቲሓ','بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ'],
+['አል-ኢኽላስ','قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ'],
+['አል-ፈለቅ','قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ'],
+['አን-ናስ','قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ']]
+.forEach(s=>q.append(el('details','<summary>'+s[0]+'</summary><div class="ar" lang="ar" dir="rtl">'+s[1]+'</div>')))})();
+</script>
+<script>
+(()=>{const s=document.createElement('div');s.id='quran';s.innerHTML='<h2>ቁርአን</h2><select id="sura" aria-label="ሱራ" style="font:inherit;width:100%;padding:.8rem;border-radius:1rem;background:var(--card);color:var(--ink)"></select><div id="ayat" class="ar" lang="ar" dir="rtl" style="font-size:1.8rem;line-height:2.4;text-align:justify"></div><p>ጽሑፍ፦ quran-json (CC BY-SA 4.0)</p>';
+document.querySelector('main').append(s);
+const a=document.createElement('a');a.href='#quran';a.innerHTML='<span>📖</span>ቁርአን';document.getElementById('bar').append(a);
+const sel=s.querySelector('select'),out=s.querySelector('#ayat');let data,busy;
+const draw=()=>{const i=+sel.value;out.textContent=data[i][1].map((v,n)=>v+' ﴿'+(n+1).toLocaleString('ar-EG')+'﴾').join(' ');try{localStorage.setItem('sura',i)}catch(e){}};
+const load=()=>{if(data||busy)return;busy=true;out.textContent='…';fetch('quran.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{data=j;j.forEach((x,i)=>sel.add(new Option((i+1)+'. '+x[0],i)));try{sel.value=+localStorage.getItem('sura')||0}catch(e){}draw()}).catch(()=>{out.textContent='ቁርአኑን መጫን አልተቻለም፤ ኢንተርኔት አብርተው እንደገና ይሞክሩ'}).finally(()=>busy=false)};
+sel.onchange=()=>{draw();scrollTo(0,0)};
+const route=()=>{const on=location.hash==='#quran';s.hidden=!on;if(on){document.getElementById('menu').style.display='none';document.getElementById('menu').hidden=true;document.getElementById('hello').hidden=true;load()}
+document.querySelectorAll('#bar a').forEach(l=>l.getAttribute('href')===(location.hash||'#menu')?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'))};
+addEventListener('hashchange',route);route()})();
+</script>
+<script>
+(()=>{const sel=document.getElementById('sura'),a=document.createElement('audio'),m=document.createElement('p');
+a.controls=true;a.preload='none';a.style.cssText='width:100%;margin-top:.8rem';m.textContent='ቂርአት፦ ሚሻሪ አል-ዐፋሲ (ኢንተርኔት ያስፈልጋል)';sel.after(a,m);
+let cur=-1;const set=()=>{const n=+(sel.value||0)+1;if(n===cur||!sel.options.length)return;cur=n;a.src='https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/'+n+'.mp3'};
+sel.addEventListener('change',set);new MutationObserver(()=>setTimeout(set,0)).observe(document.getElementById('ayat'),{childList:true});
+a.onerror=()=>m.textContent='ድምፁ አልተከፈተም፤ ኢንተርኔትዎን ያረጋግጡ';a.onplaying=()=>m.textContent='ቂርአት፦ ሚሻሪ አል-ዐፋሲ';
+addEventListener('hashchange',()=>{if(location.hash!=='#quran')a.pause()})})();
+</script>
 </body>
 </html>
