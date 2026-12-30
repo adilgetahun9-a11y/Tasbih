@@ -409,5 +409,29 @@ const again=el('button','እንደገና ጀምር');again.onclick=()=>{score=do
 function route(){const h=location.hash.slice(1);ids.forEach(i=>$(i).hidden=i!==h);if(ids.includes(h)){menu.hidden=true;menu.style.display='none';if($('hello'))$('hello').hidden=true;scrollTo(0,0)}}
 addEventListener('hashchange',route);route()})();
 </script>
+<style id="extra2">#needle{font-size:6rem;line-height:1.2;text-align:center;transition:transform .2s;color:var(--gold)}.share{margin:.3rem;border-radius:1rem}.mushaf .share{display:none}</style>
+<script>
+(()=>{const $=i=>document.getElementById(i),el=(t,h,c)=>{const e=document.createElement(t);e.innerHTML=h||'';if(c)e.className=c;return e},menu=$('menu');
+const r=el('div','<h2>ረመዳን</h2>','x');r.id='ramadan';r.hidden=true;const info=el('div','','hd');r.append(info);document.querySelector('main').append(r);
+const a=el('a','🌙<br>ረመዳን');a.href='#ramadan';a.dataset.x=1;menu.append(a);
+const fmt=new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura',{month:'numeric',day:'numeric'});
+const hij=d=>{const p=fmt.formatToParts(d),g=t=>parseInt(p.find(x=>x.type===t).value);return[g('month'),g('day')]};
+const time=n=>([...$('times').children].map(x=>x.textContent).find(x=>x.includes(n))||'').match(/\d\d:\d\d/)?.[0]||'—';
+function ramadan(){const [m,d]=hij(new Date());let h;
+if(m===9)h='<b>ረመዳን ቀን '+d+'</b>';else{let n=1;while(n<400&&hij(new Date(Date.now()+n*864e5))[0]!==9)n++;h='<b>ረመዳን ሊገባ ገደማ '+n+' ቀን ቀረው</b>'}
+info.innerHTML=h+'<p>ሰሑር የሚያበቃው (ፈጅር)፦ '+time('ፈጅር')+'<br>ኢፍጣር (መግሪብ)፦ '+time('መግሪብ')+'</p><small>የወሩ መግቢያ በጨረቃ እይታ ሊለያይ ይችላል።</small>'}
+function route(){const on=location.hash==='#ramadan';r.hidden=!on;if(on){menu.hidden=true;menu.style.display='none';if($('hello'))$('hello').hidden=true;ramadan();scrollTo(0,0)}}
+addEventListener('hashchange',route);route();
+
+const btn=el('button','🧭 ኮምፓስ አብራ'),needle=el('div','⬆'),msg=el('p','');needle.id='needle';needle.hidden=true;$('qibla').after(btn,needle,msg);
+function turn(e){const head=e.webkitCompassHeading??(e.absolute&&e.alpha!=null?360-e.alpha:null);if(head==null)return;
+const q=parseInt(($('qibla').textContent.match(/(\d+)\s*°/)||[])[1]);if(isNaN(q))return;needle.hidden=false;needle.style.transform='rotate('+(q-head)+'deg)';msg.textContent='ስልኩን ጠፍጣፋ ይያዙ፤ ቀስቱ ወደ ቂብላ ያመለክታል (ግምት)'}
+btn.onclick=async()=>{try{if(window.DeviceOrientationEvent?.requestPermission)await DeviceOrientationEvent.requestPermission();addEventListener('deviceorientationabsolute',turn);addEventListener('deviceorientation',turn);msg.textContent='ስልኩን በቀስታ ያዙሩ…';setTimeout(()=>{if(needle.hidden)msg.textContent='ይህ ስልክ ኮምፓስ አልሰጠም'},3000)}catch(e){msg.textContent='ኮምፓሱን ማብራት አልተቻለም'}};
+
+function share(box){if(box.querySelector('.share')||!box.querySelector('.ar'))return;const b=el('button','📤 አጋራ','share');
+b.onclick=()=>{const text=[...box.children].filter(c=>c.tagName!=='BUTTON').map(c=>c.textContent).join('\n');if(navigator.share)navigator.share({text}).catch(()=>{});else navigator.clipboard?.writeText(text).then(()=>b.textContent='✓ ተቀድቷል')};box.append(b)}
+document.querySelectorAll('#hadith .hd').forEach(share);
+new MutationObserver(()=>$('quran').querySelectorAll('.aya').forEach(share)).observe($('quran'),{childList:true,subtree:true})})();
+</script>
 </body>
 </html>
