@@ -365,5 +365,49 @@ const nav=el('div','');nav.className='nav2';[['‹ ቀዳሚ ሱራ',-1],['ቀ�
 function route(){const h=location.hash||'#menu',on=h==='#hadith';hs.hidden=!on;if(on){menu.hidden=true;menu.style.display='none';scrollTo(0,0)}tick();next.hidden=h!=='#menu'}
 addEventListener('hashchange',route);route()})();
 </script>
+<style id="extra">
+#menu a[data-x],:root.day #menu a[data-x]{min-height:7rem;background:var(--card);border:1px solid #3d7a4a88}
+.x input,.x select{font:inherit;width:100%;padding:.8rem;margin:.3rem 0 .8rem;border-radius:1rem;border:1px solid #9dbfa8;background:var(--card);color:var(--ink)}
+.x button{margin:.3rem 0;border-radius:1rem}
+.quiz button{display:block;width:100%}
+.ok{border:3px solid #2e8b57!important}.no{border:3px solid #c0392b!important}
+</style>
+<script>
+(()=>{const $=i=>document.getElementById(i),el=(t,h,c)=>{const e=document.createElement(t);e.innerHTML=h||'';if(c)e.className=c;return e},main=document.querySelector('main'),menu=$('menu');
+const ids=[];
+function page(id,title,icon){const s=el('div','<h2>'+title+'</h2>','x');s.id=id;s.hidden=true;main.append(s);ids.push(id);const a=el('a',icon+'<br>'+title);a.href='#'+id;a.dataset.x=1;menu.append(a);return s}
+const card=(t,x)=>el('div','<b>'+t+'</b><p>'+x+'</p>','hd');
+
+const sira=page('sira','የነቢዩ ﷺ ሲራ','🕋');
+[['570 ዓ.ል ገደማ','በመካ ተወለዱ (የዝሆን ዓመት)።'],['610 ገደማ','በ40 ዓመታቸው በሒራእ ዋሻ የመጀመሪያው ወሕይ ወረደ።'],['613 ገደማ','በግልጽ ወደ ኢስላም መጣራት ጀመሩ።'],['615 ገደማ','ሶሓቦች ወደ ሐበሻ ተሰደዱ፤ ነጃሺ ጥበቃ አደረገላቸው።'],['619 ገደማ','የሐዘን ዓመት፦ ኸዲጃና አቡ ጣሊብ ሞቱ።'],['621 ገደማ','ኢስራእ እና ሚዕራጅ፤ አምስቱ ሶላት ተደነገገ።'],['622 (1 ዓ.ሂ)','ወደ መዲና ሂጅራ አደረጉ።'],['624 (2 ዓ.ሂ)','የበድር ዘመቻ።'],['625 (3 ዓ.ሂ)','የኡሑድ ዘመቻ።'],['627 (5 ዓ.ሂ)','የኸንደቅ (የጉድጓድ) ዘመቻ።'],['628 (6 ዓ.ሂ)','የሑደይቢያ ስምምነት።'],['630 (8 ዓ.ሂ)','መካ ተከፈተች፤ ይቅርታ አደረጉ።'],['632 (10–11 ዓ.ሂ)','የስንብት ሐጅ፣ ከዚያም በመዲና ወፋት።']].forEach(x=>sira.append(card(...x)));
+
+const sah=page('sahaba','የሶሓቦች ታሪክ','🌟');
+[['አቡበክር አስ-ሲዲቅ','በሂጅራ ዋሻ ውስጥ የነቢዩ ﷺ ጓደኛ ነበሩ (ቁርአን 9:40)። ትምህርት፦ ታማኝነት።'],['ዑመር ኢብኑል ኸጣብ','በፍትሕና ለሕዝባቸው በመጨነቅ ይታወቃሉ። ትምህርት፦ ኃላፊነት።'],['ዑሥማን ኢብኑ ዐፋን','የሩማን ጉድጓድ ገዝተው ለሙስሊሞች በነፃ ሰጡ። ትምህርት፦ ልግስና።'],['ዐሊ ኢብኑ አቢ ጣሊብ','በሂጅራ ሌሊት በነቢዩ ﷺ አልጋ ላይ ተኙ። ትምህርት፦ ድፍረት።'],['ኸዲጃ ቢንት ኹወይሊድ','መጀመሪያ ያመኑና ነቢዩን ﷺ በገንዘባቸውና በልባቸው የደገፉ። ትምህርት፦ ድጋፍ።'],['ዓኢሻ ቢንት አቢበክር','ብዙ ሐዲሶችን ያስተላለፉ ታላቅ ዐሊም ነበሩ። ትምህርት፦ ዕውቀት።'],['ቢላል ኢብኑ ረባሕ','በጽናት ፈተናን የተቋቋሙ የመጀመሪያው ሙአዚን። ትምህርት፦ ትዕግሥት።'],['ሰልማን አል-ፋሪሲ','በኸንደቅ ጉድጓድ የመቆፈርን ሐሳብ አቀረቡ። ትምህርት፦ ምክር መስጠት።']].forEach(x=>sah.append(card(...x)));
+
+const az=page('adhkar','የጠዋትና ማታ አዝካር','🌅');
+const sel=el('select','<option>ጠዋት</option><option>ማታ</option>'),box=el('div');az.append(sel,box);
+function item(text,n,src){const d=el('div','','hd'),t=el('div','','ar'),b=el('button');t.lang='ar';t.dir='rtl';t.textContent=text;let c=0;const show=()=>{b.textContent=c>=n?'✓ ተጠናቋል':c+' / '+n};b.onclick=()=>{if(c<n)c++;navigator.vibrate&&navigator.vibrate(15);show()};show();d.append(t,b,el('p','<small>'+src+'</small>'));box.append(d)}
+let Q;function draw(){const m=sel.selectedIndex===0;box.replaceChildren();
+item(m?'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ':'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ',1,'ሙስሊም 2723 (መክፈቻው)');
+if(Q){item(Q[1][1][254],1,'አየተል ኩርሲ፣ ቁርአን 2:255');[111,112,113].forEach(s=>item(Q[s][1].join(' ۝ '),3,'ቁርአን '+(s+1)+'፤ አቡ ዳውድ 5082'))}
+item('اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',1,'ሰይዱል ኢስቲግፋር፣ ቡኻሪ 6306');
+item('بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',3,'አቡ ዳውድ 5088፣ ቲርሚዚ 3388');
+item('سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',100,'ሙስሊም 2692')}
+sel.selectedIndex=new Date().getHours()<12?0:1;sel.onchange=draw;draw();fetch('quran.json').then(r=>r.json()).then(j=>{Q=j;draw()}).catch(()=>{});
+
+const zk=page('zakat','የዘካ ማስሊያ','💰');
+const field=(l)=>{const i=el('input');i.type='number';i.min=0;i.inputMode='decimal';zk.append(el('label',l),i);return i};
+const cash=field('ጥሬ ገንዘብና ባንክ (ብር)'),goods=field('ወርቅ፣ ብርና የንግድ ዕቃ ዋጋ (ብር)'),debt=field('አሁን መከፈል ያለበት ዕዳ (ብር)'),price=field('የዛሬ የ1 ግራም ወርቅ ዋጋ (ብር)'),res=el('p','','hd');res.setAttribute('aria-live','polite');zk.append(res,el('p','ግምት ነው። ገንዘቡ አንድ የጨረቃ ዓመት የቆየ መሆን አለበት። ለዝርዝር ዓሊም ይጠይቁ።'));
+zk.oninput=()=>{const net=(+cash.value)+(+goods.value)-(+debt.value),nis=85*(+price.value);res.textContent=!nis?'የወርቅ ዋጋ ያስገቡ':net>=nis?'ዘካ፦ '+(net*.025).toFixed(2)+' ብር':'ከኒሳብ ('+nis.toFixed(0)+' ብር) በታች ነው፤ ዘካ የለበትም'};zk.oninput();
+
+const qz=page('quiz','ጥያቄና መልስ','❓');
+const Qs=[['ቁርአን ስንት ሱራ አለው?',['114','110','120'],0],['የመጀመሪያው ወሕይ የወረደው የት ነው?',['በመዲና','በሒራእ ዋሻ','በጣኢፍ'],1],['የመጀመሪያው ሙአዚን ማን ነበሩ?',['ዑመር','ሰልማን','ቢላል'],2],['ሶሓቦች መጀመሪያ የተሰደዱት ወዴት ነው?',['ወደ ሐበሻ','ወደ ሻም','ወደ የመን'],0],['ረዥሙ ሱራ የትኛው ነው?',['ኣሊ-ዒምራን','አል-በቀራህ','አን-ኒሳእ'],1],['ጾም የሚጾመው በየትኛው ወር ነው?',['ሸዕባን','ሸዋል','ረመዳን'],2]];
+let score=0,done=0;const sc=el('p','','hd');
+Qs.forEach(([q,o,k])=>{const d=el('div','<b>'+q+'</b>','hd quiz');o.forEach((t,i)=>{const b=el('button',t);b.onclick=()=>{if(d.dataset.d)return;d.dataset.d=1;done++;if(i===k)score++;else b.className='no';d.querySelectorAll('button')[k].className='ok';sc.textContent='ውጤት፦ '+score+' / '+done};d.append(b)});qz.append(d)});
+const again=el('button','እንደገና ጀምር');again.onclick=()=>{score=done=0;sc.textContent='';qz.querySelectorAll('.quiz').forEach(d=>{delete d.dataset.d;d.querySelectorAll('button').forEach(b=>b.className='')})};qz.append(sc,again);
+
+function route(){const h=location.hash.slice(1);ids.forEach(i=>$(i).hidden=i!==h);if(ids.includes(h)){menu.hidden=true;menu.style.display='none';if($('hello'))$('hello').hidden=true;scrollTo(0,0)}}
+addEventListener('hashchange',route);route()})();
+</script>
 </body>
 </html>
