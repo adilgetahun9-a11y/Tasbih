@@ -326,5 +326,44 @@ new MutationObserver(()=>frame()).observe(q,{childList:true,subtree:true});
 let w;addEventListener('scroll',()=>{clearTimeout(w);w=setTimeout(()=>{if(location.hash!=='#quran'||q.classList.contains('listing')||find.value)return;const c=[...q.querySelectorAll('.aya')].find(c=>c.getBoundingClientRect().bottom>120);if(c)try{localStorage.setItem('last',JSON.stringify([+c.dataset.s,+c.dataset.v]))}catch(e){}},400)});
 addEventListener('hashchange',()=>{if(location.hash==='#quran')listing(true)});listing(true)})();
 </script>
+<style id="renew">
+#next{display:block;width:100%;text-align:center;background:linear-gradient(150deg,#14705a,#083a2e);color:#fff;border-radius:1.6rem;padding:1.2rem;margin-bottom:.9rem;text-decoration:none;box-shadow:0 .6rem 1.4rem #083a2e55}
+main a#next,:root.day main a#next{background:linear-gradient(150deg,#14705a,#083a2e);color:#fff}
+#next b{display:block;font-size:1.9rem;color:#f4d98e}
+#menu a[href="#hadith"],:root.day #menu a[href="#hadith"]{grid-column:1/-1;min-height:6rem;border:2px solid #3d7a4a}
+#menu a[href="#hadith"]::before{content:"📜"}
+.hd{background:var(--card);border:1px solid #9994;border-radius:1.3rem;padding:1rem;margin:.8rem 0}
+.hd .ar{color:var(--on);margin:0;font-size:1.6rem;line-height:2}.hd p{color:var(--ink)}.hd small{color:var(--soft)}
+#times p.upnext{outline:2px solid var(--gold);font-weight:700}
+.nav2{display:flex;gap:.6rem;margin:1rem 0}.nav2 button{flex:1;border-radius:1rem}
+</style>
+<script>
+(()=>{const $=i=>document.getElementById(i),el=(t,h)=>{const e=document.createElement(t);e.innerHTML=h;return e},menu=$('menu');
+const next=el('a','');next.id='next';next.href='#salat';menu.before(next);
+const re=/ፈጅር|ዙህር|ዐስር|መግሪብ|ዒሻ/;
+function tick(){const now=new Date(),m=now.getHours()*60+now.getMinutes();
+const L=[...$('times').children].map(r=>{const x=r.textContent,t=x.match(/(\d\d):(\d\d)/),n=x.match(re);return t&&n?{r,n:n[0],s:t[0],m:+t[1]*60+ +t[2]}:null}).filter(Boolean);
+if(!L.length)return;const u=L.find(p=>p.m>m)||L[0],d=(u.m-m+1440)%1440;
+L.forEach(p=>p.r.classList.toggle('upnext',p===u));
+next.innerHTML='ቀጣይ ሶላት<b>'+u.n+' · '+u.s+'</b>'+(d>=60?Math.floor(d/60)+' ሰዓት ':'')+(d%60)+' ደቂቃ ቀረው';
+next.hidden=(location.hash||'#menu')!=='#menu'}
+const test=el('button','🔊 ድምፅ ሞክር');test.onclick=()=>{new Audio('adhan.mp3').play().catch(()=>{const c=new AudioContext(),o=c.createOscillator();o.connect(c.destination);o.start();o.stop(c.currentTime+.6)})};$('times').after(test);
+setInterval(tick,20000);$('city').addEventListener('change',()=>setTimeout(tick,0));
+const H=[['إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ','ሥራዎች የሚመዘኑት በኒያ ነው።','ቡኻሪ 1፣ ሙስሊም 1907'],
+['الدِّينُ النَّصِيحَةُ','ሃይማኖት ቅን ምክር ነው።','ሙስሊም 55'],
+['لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ','ለራሱ የሚወደውን ለወንድሙ እስካልወደደ ድረስ አንዳችሁ አላመነም።','ቡኻሪ 13፣ ሙስሊም 45'],
+['مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ','በአላህና በመጨረሻው ቀን የሚያምን መልካም ይናገር ወይም ዝም ይበል።','ቡኻሪ 6018፣ ሙስሊም 47'],
+['لَا تَغْضَبْ','አትቆጣ።','ቡኻሪ 6116'],
+['الطُّهُورُ شَطْرُ الْإِيمَانِ','ንጽሕና የእምነት ግማሽ ነው።','ሙስሊም 223'],
+['خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ','ከእናንተ በላጩ ቁርአንን የተማረና ያስተማረ ነው።','ቡኻሪ 5027'],
+['الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ','ሙስሊም ማለት ሙስሊሞች ከምላሱና ከእጁ ሰላም የሆኑለት ነው።','ቡኻሪ 10'],
+['تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ','በወንድምህ ፊት ፈገግ ማለትህ ሰደቃ ነው።','ቲርሚዚ 1956'],
+['مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ','ዕውቀት ፍለጋ መንገድ የጀመረ፣ አላህ የጀነትን መንገድ ያገራለታል።','ሙስሊም 2699']];
+const hs=el('div','<h2>ሐዲስ</h2>'+H.map(h=>'<div class="hd"><div class="ar" lang="ar" dir="rtl">'+h[0]+'</div><p>'+h[1]+'</p><small>'+h[2]+'</small></div>').join(''));hs.id='hadith';document.querySelector('main').append(hs);
+const a=el('a','ሐዲስ');a.href='#hadith';menu.append(a);
+const nav=el('div','');nav.className='nav2';[['‹ ቀዳሚ ሱራ',-1],['ቀጣይ ሱራ ›',1]].forEach(([t,d])=>{const b=el('button',t);b.onclick=()=>{const s=$('sura'),v=+s.value+d;if(v<0||v>113)return;s.value=v;s.dispatchEvent(new Event('change'));scrollTo(0,0)};nav.append(b)});$('quran').append(nav);
+function route(){const h=location.hash||'#menu',on=h==='#hadith';hs.hidden=!on;if(on){menu.hidden=true;menu.style.display='none';scrollTo(0,0)}tick();next.hidden=h!=='#menu'}
+addEventListener('hashchange',route);route()})();
+</script>
 </body>
 </html>
