@@ -51,7 +51,17 @@ button{border-color:#ffffff1a}
 </style>
 <style id="pro">#ayat{display:none}.field{font:inherit;width:100%;padding:.8rem 1rem;margin:.8rem 0;border-radius:1rem;border:1px solid var(--on);background:var(--card);color:var(--ink)}
 .aya{background:linear-gradient(160deg,#12413a,var(--card));border:1px solid #eac46b33;border-radius:1.4rem;padding:1rem;margin:.8rem 0;box-shadow:0 .5rem 1.5rem #0006}.aya .ar{font-size:1.8rem;line-height:2.3;color:var(--ink)}.aya small{color:var(--gold)}.aya button{margin:.3rem;min-width:3rem}.aya.now{border-color:var(--on);box-shadow:0 0 2rem #3fd6ac66}
-.names{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;direction:rtl;margin-top:.8rem}.names div{font:700 1.25rem Amiri,serif;color:var(--gold);border:1px solid #eac46b40;border-radius:1rem;padding:.7rem .2rem}.names small{display:block;font-size:.7rem;color:var(--soft)}</style></head>
+.names{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;direction:rtl;margin-top:.8rem}.names div{font:700 1.25rem Amiri,serif;color:var(--gold);border:1px solid #eac46b40;border-radius:1rem;padding:.7rem .2rem}.names small{display:block;font-size:.7rem;color:var(--soft)}</style><style id="icons">#menu a[data-i]::before{content:attr(data-i);font-size:3rem;line-height:1.2}#menu a br{display:none}</style><style id="bright">
+:root.day{color-scheme:only light}
+:root.day body{background:#f5f1e6;color:#1d2b25}
+:root.day #menu a{color:#1d2b25;border-width:2px;border-style:solid;border-radius:1.4rem}
+:root.day #menu a:nth-of-type(n){background:#fffef9;border-color:#e3dcc8}
+:root.day #menu a[href="#salat"],:root.day #menu a[href="#sahaba"],:root.day #menu a[href="#ramadan"]{background:#fdf1d8;border-color:#d5a84b;color:#8a5a08}
+:root.day #menu a[href="#tasbih"],:root.day #menu a[href="#sira"],:root.day #menu a[href="#quiz"]{background:#e2eff5;border-color:#2b6f87;color:#1d566b}
+:root.day #menu a[href="#dua"],:root.day #menu a[href="#zakat"]{background:#fae6df;border-color:#a9452f;color:#8c3623}
+:root.day #menu a[href="#hadith"],:root.day #menu a[href="#tips"],:root.day #menu a[href="#adhkar"]{background:#e4f1e6;border-color:#3d7a4a;color:#1f5a32}
+:root.day .hd,:root.day details{background:#fffef9;border:1px solid #e3dcc8;box-shadow:0 .25rem .9rem #5a4a2012}
+</style></head>
 <body>
 <main>
 <h1>ተስቢህ እና ዚክር</h1>
@@ -263,9 +273,9 @@ details>div,details>p{padding:0 1rem}
 </style>
 <script>
 (()=>{const r=document.documentElement,get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-let size=+get('size')||100,day=get('mode')!=='night';
+let size=+get('size')||100,day=get('mode2')!=='night';
 const t=document.createElement('div');t.id='tools';
-const apply=()=>{r.style.fontSize=size+'%';r.classList.toggle('day',day);set('size',size);set('mode',day?'day':'night')};
+const apply=()=>{r.style.fontSize=size+'%';r.classList.toggle('day',day);set('size',size);set('mode2',day?'day':'night')};
 [['A−','ፊደል አሳንስ',()=>size=Math.max(85,size-10)],['A+','ፊደል አተልቅ',()=>size=Math.min(145,size+10)],['🌙','ቀን ወይም ማታ',()=>day=!day]].forEach(([x,l,f])=>{const b=document.createElement('button');b.textContent=x;b.ariaLabel=l;b.onclick=()=>{f();apply()};t.append(b)});
 document.querySelector('h1').after(t);apply()})();
 </script>
@@ -348,7 +358,7 @@ L.forEach(p=>p.r.classList.toggle('upnext',p===u));
 next.innerHTML='ቀጣይ ሶላት<b>'+u.n+' · '+u.s+'</b>'+(d>=60?Math.floor(d/60)+' ሰዓት ':'')+(d%60)+' ደቂቃ ቀረው';
 next.hidden=(location.hash||'#menu')!=='#menu'}
 const test=el('button','🔊 ድምፅ ሞክር');test.onclick=()=>{new Audio('adhan.mp3').play().catch(()=>{const c=new AudioContext(),o=c.createOscillator();o.connect(c.destination);o.start();o.stop(c.currentTime+.6)})};$('times').after(test);
-setInterval(tick,20000);$('city').addEventListener('change',()=>setTimeout(tick,0));
+setInterval(tick,20000);$('city')?.addEventListener('change',()=>setTimeout(tick,0));
 const H=[['إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ','ሥራዎች የሚመዘኑት በኒያ ነው።','ቡኻሪ 1፣ ሙስሊም 1907'],
 ['الدِّينُ النَّصِيحَةُ','ሃይማኖት ቅን ምክር ነው።','ሙስሊም 55'],
 ['لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ','ለራሱ የሚወደውን ለወንድሙ እስካልወደደ ድረስ አንዳችሁ አላመነም።','ቡኻሪ 13፣ ሙስሊም 45'],
@@ -433,5 +443,6 @@ b.onclick=()=>{const text=[...box.children].filter(c=>c.tagName!=='BUTTON').map(
 document.querySelectorAll('#hadith .hd').forEach(share);
 new MutationObserver(()=>$('quran').querySelectorAll('.aya').forEach(share)).observe($('quran'),{childList:true,subtree:true})})();
 </script>
+<script>document.querySelectorAll('#menu a[data-x]').forEach(a=>{const [i,t]=a.innerHTML.split('<br>');if(t){a.dataset.i=i;a.innerHTML=t}})</script>
 </body>
 </html>
