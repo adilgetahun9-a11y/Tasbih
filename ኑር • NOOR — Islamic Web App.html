@@ -1,0 +1,217 @@
+<!-- ... existing code ... -->
+    /* Progress ring smooth transition */
+    .progress-ring__circle {
+      transition: stroke-dashoffset 0.25s ease-out;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* ---------- Modern Cinematic Splash & Entry Animations ---------- */
+    @keyframes splashShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .btn-shimmer {
+      background-size: 200% auto;
+      background-image: linear-gradient(110deg, #b88b1e 0%, #d4af37 35%, #f8e59a 50%, #d4af37 65%, #b88b1e 100%);
+      animation: splashShimmer 3.2s linear infinite;
+    }
+
+    @keyframes splashFadeUp {
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .splash-stagger-1 { animation: splashFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
+    .splash-stagger-2 { animation: splashFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both; }
+    .splash-stagger-3 { animation: splashFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both; }
+    .splash-stagger-4 { animation: splashFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both; }
+
+    /* Curtain + Zoom-Blur exit when entering the app */
+    #splash-screen {
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.65s ease;
+      will-change: opacity, transform, filter;
+    }
+    #splash-screen.splash-exit {
+      opacity: 0;
+      transform: scale(1.08) translateY(-18px);
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    /* Auto-enter progress bar */
+    @keyframes autoEnterBar {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .auto-enter-fill {
+      animation: autoEnterBar 4.5s linear forwards;
+    }
+
+    /* Staggered Home Dashboard entrance */
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(20px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .view-animate {
+      animation: viewEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .app-entered .stagger-1 { animation: viewEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+    .app-entered .stagger-2 { animation: viewEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
+    .app-entered .stagger-3 { animation: viewEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
+    .app-entered .stagger-4 { animation: viewEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both; }
+  </style>
+</head>
+<body class="islamic-pattern min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       1. ANIMATED SPLASH COVER
+  ========================================================== -->
+  <div id="splash-screen" class="fixed inset-0 z-50 islamic-pattern flex flex-col items-center justify-center p-6">
+    <div class="w-full max-w-sm gold-arch bg-gradient-to-b from-noor-navy/95 via-noor-bg/95 to-noor-bg p-8 text-center relative overflow-hidden">
+      <!-- Subtle top ornament -->
+      <div class="absolute top-3 left-1/2 -translate-x-1/2 w-12 h-1 rounded-full bg-noor-gold/40"></div>
+
+      <!-- Bismillah -->
+      <p class="splash-stagger-1 arabic-text text-xl sm:text-2xl text-noor-goldLight mb-6 mt-2 tracking-wide">
+        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+      </p>
+
+      <!-- Glowing Golden Crescent Moon SVG -->
+      <div class="splash-stagger-2 w-28 h-28 mx-auto mb-6 flex items-center justify-center crescent-glow">
+        <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="moonGrad" x1="20" y1="10" x2="100" y2="110" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f8e59a" />
+              <stop offset="50%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#8c6d17" />
+            </linearGradient>
+          </defs>
+          <path d="M76 20C55.5 22 40 39.2 40 60C40 80.8 55.5 98 76 100C70.8 102.6 64.9 104 58.6 104C34.3 104 14.6 84.3 14.6 60C14.6 35.7 34.3 16 58.6 16C64.9 16 70.8 17.4 76 20Z" fill="url(#moonGrad)" />
+          <path d="M84 36L86.4 43.2L94 45.6L86.4 48L84 55.2L81.6 48L74 45.6L81.6 43.2L84 36Z" fill="#f8e59a" />
+          <circle cx="96" cy="29" r="2.2" fill="#f0d77b" opacity="0.85" />
+        </svg>
+      </div>
+
+      <!-- Logo & Subtitle -->
+      <div class="splash-stagger-3">
+        <h1 class="text-3xl font-extrabold tracking-wider text-noor-goldLight mb-1.5">
+          ኑር <span class="text-noor-gold">•</span> NOOR
+        </h1>
+        <p class="text-sm text-noor-muted mb-7">ኢስላማዊ መተግበሪያ</p>
+      </div>
+
+      <!-- Enter Button with Shimmer + Auto-Enter Progress -->
+      <div class="splash-stagger-4 space-y-3">
+        <button
+          id="enter-app-btn"
+          type="button"
+          class="w-full py-3.5 px-6 rounded-2xl btn-shimmer text-noor-bg font-extrabold text-base shadow-[0_10px_28px_rgba(212,175,55,0.4)] hover:brightness-105 active:scale-[0.97] transition cursor-pointer"
+        >
+          ወደ አፑ ግባ
+        </button>
+
+        <!-- Auto-enter progress bar -->
+        <div class="w-40 h-1 mx-auto rounded-full bg-white/10 overflow-hidden">
+          <div id="auto-enter-bar" class="h-full rounded-full bg-gradient-to-r from-noor-goldDark via-noor-gold to-noor-goldLight auto-enter-fill"></div>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-noor-muted/70 mt-4">
+        ተስቢህ • አዝካር • ሰላት • ቁርኣን
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN APP SHELL
+  ========================================================== -->
+  <div id="app-shell" class="w-full max-w-md mx-auto flex-1 flex flex-col px-4 pt-3 pb-24">
+
+    <!-- Top Header -->
+    <header class="stagger-1 flex items-center justify-between py-2.5 mb-3 border-b border-noor-border">
+<!-- ... existing code ... -->
+    <!-- =======================================================
+         VIEW 1: HOME DASHBOARD (ቤት)
+    ======================================================== -->
+    <section id="view-home" class="flex-1 flex flex-col space-y-4">
+      <!-- Next Prayer Countdown Card -->
+      <div class="stagger-2 relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#162235] via-noor-card to-[#0e141f] border border-noor-gold/40 p-5 shadow-[0_12px_30px_rgba(0,0,0,0.45)]">
+<!-- ... existing code ... -->
+      <!-- 2x2 Quick Action Grid -->
+      <div class="stagger-3 grid grid-cols-2 gap-3">
+        <!-- Tasbih Card -->
+<!-- ... existing code ... -->
+      <!-- Daily Ayah / Hadith Card -->
+      <div class="stagger-4 bg-noor-card border border-noor-border rounded-3xl p-5 relative overflow-hidden">
+<!-- ... existing code ... -->
+    // ---------- Splash Screen (Modern Curtain / Zoom-Blur Entry) ----------
+    const splash = document.getElementById('splash-screen');
+    const appShell = document.getElementById('app-shell');
+    const autoEnterBar = document.getElementById('auto-enter-bar');
+    let autoEnterTimer = null;
+
+    function enterApp() {
+      if (!splash || splash.classList.contains('hidden') || splash.classList.contains('splash-exit')) return;
+      clearTimeout(autoEnterTimer);
+      if (typeof playChime === 'function') playChime(587.33, 0.22, 'triangle');
+      splash.classList.add('splash-exit');
+      if (appShell) {
+        appShell.classList.remove('app-entered');
+        void appShell.offsetWidth;
+        appShell.classList.add('app-entered');
+      }
+      setTimeout(() => splash.classList.add('hidden'), 720);
+    }
+
+    function startAutoEnter() {
+      clearTimeout(autoEnterTimer);
+      if (autoEnterBar) {
+        autoEnterBar.classList.remove('auto-enter-fill');
+        void autoEnterBar.offsetWidth;
+        autoEnterBar.classList.add('auto-enter-fill');
+      }
+      autoEnterTimer = setTimeout(enterApp, 4500);
+    }
+
+    const enterAppBtn = document.getElementById('enter-app-btn');
+    if (enterAppBtn) enterAppBtn.addEventListener('click', enterApp);
+
+    const replaySplashBtn = document.getElementById('replay-splash-btn');
+    if (replaySplashBtn) {
+      replaySplashBtn.addEventListener('click', () => {
+        if (!splash) return;
+        splash.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          splash.classList.remove('splash-exit');
+          startAutoEnter();
+        });
+      });
+    }
+
+    startAutoEnter();
+
+    // ---------- Navigation (Smooth Springy View Transitions) ----------
+    function switchTab(tab) {
+      ['home', 'tasbih', 'azkar', 'prayer', 'surahs'].forEach(t => {
+        const el = document.getElementById(`view-${t}`);
+        if (t === tab) {
+          el.classList.remove('hidden', 'view-animate');
+          void el.offsetWidth;
+          el.classList.add('view-animate');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('view-animate');
+        }
+      });
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = `nav-tab flex flex-col items-center justify-center py-2 rounded-xl transition-all duration-300 ${
+          active ? 'text-noor-gold bg-noor-gold/15 scale-105' : 'text-noor-muted hover:text-gray-200'
+        }`;
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.nav-tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+<!-- ... existing code ... -->
