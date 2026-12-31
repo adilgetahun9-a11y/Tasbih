@@ -507,5 +507,42 @@ b.onclick=()=>{location.hash='quran';const go=()=>{const r=document.querySelecto
 const M={'ሸሃዳ':'ከአላህ በስተቀር አምላክ የለም፤ ሙሐመድ የአላህ መልእክተኛ ናቸው ብሎ መመስከር።','ሶላት':'በቀን አምስት ጊዜ በወቅቱ መስገድ።','ዘካ':'ኒሳብ ከደረሰ ገንዘብ 2.5% ለሚገባቸው መስጠት።','የረመዳን ጾም':'ከፈጅር እስከ መግሪብ መጾም።','ሐጅ (ለቻለ)':'አቅም ያለው በዕድሜው አንዴ።','በአላህ':'በጌትነቱ፣ በአምላክነቱ፣ በስሞቹና ባህሪያቱ ማመን።','በመላእክት':'ከብርሃን የተፈጠሩ የአላህ ታዛዥ ባሮች መሆናቸውን ማመን።','በመጽሐፍት':'ተውራት፣ ዘቡር፣ ኢንጂልና ቁርአን ከአላህ መውረዳቸውን ማመን፤ ቁርአን የመጨረሻውና የተጠበቀው ነው።','በመልእክተኞች':'ሁሉንም መቀበል፤ መደምደሚያው ሙሐመድ ﷺ ናቸው።','በመጨረሻው ቀን':'በትንሣኤ፣ በምርመራ፣ በጀነትና በእሳት ማመን።','በቀደር (መልካሙም ክፉውም)':'ሁሉም በአላህ ዕውቀትና ውሳኔ መሆኑን ማመን።'};
 document.querySelectorAll('#pillars li').forEach(li=>{const t=M[li.textContent];if(t)li.innerHTML='<b>'+li.textContent+'</b><br>'+t})})();
 </script>
+<style id="arch">
+:root.day body{background:linear-gradient(#eaf4f0,#fbf7ec 40%) fixed}
+h1,:root.day h1{background:radial-gradient(120% 140% at 50% 0,#17806a,#06342b);color:#fff;text-align:center;border-radius:0 0 50% 50%/0 0 2.5rem 2.5rem;padding:1.4rem 1rem 2rem;box-shadow:0 .6rem 1.5rem #06342b44}
+#menu{grid-template-columns:repeat(3,1fr)!important;gap:.6rem!important}
+#menu a,:root.day #menu a[href]{grid-column:auto!important;order:0!important;min-height:7.4rem!important;border-radius:4rem 4rem 1.1rem 1.1rem!important;font-size:.82rem!important;padding:.6rem .3rem!important;justify-content:flex-end;gap:.4rem;transition:transform .15s}
+#menu a::before{font-size:2.1rem!important}
+#menu a:active{transform:scale(.94)}
+#menu a[href="#salat"]{order:-1!important}
+#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;background:radial-gradient(circle at 50% 40%,#17806a,#04241e 75%);color:#f4d98e;animation:bye .6s ease 2.6s forwards}
+#splash svg{width:11rem;height:11rem;animation:spin 6s linear infinite}
+#splash circle{opacity:0;animation:bead .3s forwards}
+#splash .b{font:700 1.8rem/2 Amiri,serif;animation:rise 1s ease .5s both}
+#splash .t{color:#fff;font-size:1.4rem;font-weight:700;animation:rise 1s ease 1s both}
+@keyframes bead{to{opacity:1}}@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(1.2rem)}}
+@keyframes bye{to{opacity:0;transform:scale(1.15);visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#splash{animation:bye .1s 1s forwards!important}#splash circle{opacity:1}}
+</style>
+<script>
+(()=>{const s=document.createElement('div');s.id='splash';let c='';for(let i=0;i<33;i++){const a=i/33*2*Math.PI;c+='<circle cx="'+(100+85*Math.sin(a)).toFixed(1)+'" cy="'+(100-85*Math.cos(a)).toFixed(1)+'" r="7" fill="#f4d98e" style="animation-delay:'+(i*.04).toFixed(2)+'s"/>'}
+s.innerHTML='<svg viewBox="0 0 200 200" aria-hidden="true">'+c+'</svg><div class="b" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="t">ተስቢህ እና ዚክር</div>';document.body.append(s);s.onclick=()=>s.remove();setTimeout(()=>s.remove(),3300)})();
+</script>
+<style id="inner">
+main>div[id]:not(#menu):not(#gr)>h2,main>section[id]>h2{background:radial-gradient(120% 160% at 50% 0,#17806a,#06342b);color:#fff!important;text-align:center;border:0;padding:1.1rem;border-radius:3rem 3rem 1rem 1rem;font-size:1.25rem!important;box-shadow:0 .4rem 1rem #06342b33}
+:root.day .hd,:root.day details,:root.day #tips,:root.day #times p,:root.day .aya{background:#fff!important;border:1px solid #dce8e0!important;border-inline-start:5px solid #17806a!important;border-radius:1.1rem!important;box-shadow:0 .35rem 1rem #06342b14!important;color:#1d2b25}
+.hd,details{margin:.7rem 0}
+summary{background:linear-gradient(90deg,#0f5a46,#17806a)!important}
+#times p{font-size:1.05rem}
+:root.day #times p.upnext{background:#fdf1d8!important;border-inline-start-color:#d5a84b!important}
+main button{border-radius:1.2rem;transition:transform .12s}main button:active{transform:scale(.95)}
+:root.day main button:not(#tap):not(.sr):not([aria-pressed="true"]){background:#e7f2ec;border:1px solid #9dc5b0;color:#0f4a3a}
+:root.day button[aria-pressed="true"]{background:#0f5a46!important;color:#fff!important}
+:root.day #tap{background:radial-gradient(circle at 50% 30%,#1f9a7e,#06342b)!important;color:#fff;border:.4rem solid #eac46b!important;box-shadow:0 .8rem 2rem #06342b55!important}
+:root.day .ring circle{fill:#cfded6}:root.day .ring circle.on{fill:#d5a84b}
+:root.day .sr{background:#fff!important;border:0!important;border-bottom:2px solid #dce8e0!important}
+ol li{margin:.5rem 0;line-height:1.7}
+</style>
 </body>
 </html>
