@@ -275,7 +275,7 @@ details>div,details>p{padding:0 1rem}
 (()=>{const r=document.documentElement,get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let size=+get('size')||100,day=get('mode2')!=='night';
 const t=document.createElement('div');t.id='tools';
-const apply=()=>{r.style.fontSize=size+'%';r.classList.toggle('day',day);set('size',size);set('mode2',day?'day':'night')};
+const apply=()=>{r.style.fontSize=size+'%';r.classList.toggle('day',day);if(t.lastChild)t.lastChild.textContent=day?'🌙':'☀️ ብርሃን';set('size',size);set('mode2',day?'day':'night')};
 [['A−','ፊደል አሳንስ',()=>size=Math.max(85,size-10)],['A+','ፊደል አተልቅ',()=>size=Math.min(145,size+10)],['🌙','ቀን ወይም ማታ',()=>day=!day]].forEach(([x,l,f])=>{const b=document.createElement('button');b.textContent=x;b.ariaLabel=l;b.onclick=()=>{f();apply()};t.append(b)});
 document.querySelector('h1').after(t);apply()})();
 </script>
@@ -444,5 +444,68 @@ document.querySelectorAll('#hadith .hd').forEach(share);
 new MutationObserver(()=>$('quran').querySelectorAll('.aya').forEach(share)).observe($('quran'),{childList:true,subtree:true})})();
 </script>
 <script>document.querySelectorAll('#menu a[data-x]').forEach(a=>{const [i,t]=a.innerHTML.split('<br>');if(t){a.dataset.i=i;a.innerHTML=t}})</script>
+<script>(()=>{const M=['ሙሐረም','ሶፈር','ረቢዑል አወል','ረቢዑል ሣኒ','ጁማደል ኡላ','ጁማደል ኣኺራ','ረጀብ','ሸዕባን','ረመዳን','ሸዋል','ዙል ቀዕዳ','ዙል ሒጃ'];
+const p=new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date()),g=k=>parseInt(p.find(x=>x.type===k||(k==='year'&&x.type==='relatedYear')).value);
+const s=g('day')+' '+M[g('month')-1]+' '+g('year')+' ዓ.ሂ';
+const a=document.querySelector('#hello small');if(a)a.innerHTML='<br>'+s;const b=document.getElementById('date');if(b)b.textContent=s;
+addEventListener('hashchange',()=>{if(b)b.textContent=s})})();</script>
+<style id="gs-style">#gs{font:inherit;width:100%;padding:.9rem 1rem;margin-bottom:.8rem;border-radius:1.2rem;border:2px solid var(--on);background:var(--card);color:var(--ink)}#gr button{display:block;width:100%;text-align:start;margin:.4rem 0;border-radius:1rem}#gr small{display:block;color:var(--soft)}</style>
+<script>
+(()=>{const menu=document.getElementById('menu'),i=document.createElement('input'),o=document.createElement('div');i.id='gs';i.type='search';i.placeholder='🔍 ዱዓ፣ ሐዲስ፣ ታሪክ ይፈልጉ…';o.id='gr';menu.before(i,o);
+const names={dua:'ዱዓ',tips:'ምክር',hadith:'ሐዲስ',sira:'ሲራ',sahaba:'ሶሓቦች',adhkar:'አዝካር'};
+i.oninput=()=>{const q=i.value.trim();o.replaceChildren();if(q.length<2)return;let n=0;
+for(const [id,t] of Object.entries(names))document.querySelectorAll('#'+id+' .hd, #'+id+' details').forEach(e=>{if(n>=20||!e.textContent.includes(q))return;n++;const b=document.createElement('button'),s=document.createElement('small');s.textContent=t;b.append(s,e.textContent.slice(0,90)+'…');
+b.onclick=()=>{location.hash=id;setTimeout(()=>{if(e.tagName==='DETAILS')e.open=true;e.scrollIntoView({block:'center'})},200)};o.append(b)});
+if(!n)o.textContent='ምንም አልተገኘም'};
+const vis=()=>{const h=(location.hash||'#menu')==='#menu';i.hidden=o.hidden=!h};addEventListener('hashchange',vis);vis()})();
+</script>
+<script>
+(()=>{const main=document.querySelector('main'),menu=document.getElementById('menu'),ids=[];
+const el=(t,h,c)=>{const e=document.createElement(t);e.innerHTML=h||'';if(c)e.className=c;return e};
+function page(id,title,icon){const s=el('div','<h2>'+title+'</h2>','x');s.id=id;s.hidden=true;main.append(s);ids.push(id);const a=el('a',title);a.href='#'+id;a.dataset.x=1;a.dataset.i=icon;menu.append(a);return s}
+const list=(s,title,items)=>s.append(el('div','<b>'+title+'</b><ol style="text-align:start">'+items.map(x=>'<li>'+x+'</li>').join('')+'</ol>','hd'));
+const w=page('wudu','ውዱእ','💧');list(w,'የውዱእ ቅደም ተከተል',['በልብ መነየትና «ቢስሚላህ» ማለት','መዳፎችን ሶስት ጊዜ መታጠብ','መጉመጥመጥና አፍንጫን ማጽዳት','ፊትን መታጠብ','እጆችን እስከ ክርን (ቀኝን በማስቀደም)','ራስን ማበስ፣ ጆሮዎችንም ማበስ','እግሮችን እስከ ቁርጭምጭሚት መታጠብ']);
+const p=page('howto','የሶላት አሰጋገድ','🧎');list(p,'አንድ ረክዓ',['ወደ ቂብላ መቆም፣ ኒያ እና «አላሁ አክበር»','ሱረቱል ፋቲሓ፣ ከዚያ ሌላ ሱራ ወይም አያ','ሩኩዕ፦ «ሱብሓነ ረቢየል ዐዚም»','ከሩኩዕ መነሳት፦ «ሰሚዐላሁ ሊመን ሐሚዳህ»፣ «ረበና ወለከል ሐምድ»','ሱጁድ፦ «ሱብሓነ ረቢየል አዕላ»','መቀመጥ፦ «ረቢግፊር ሊ»','ሁለተኛ ሱጁድ']);p.append(el('p','በመጨረሻ ተሸሁድ፣ ሶለዋት እና ማሰላመት። ዝርዝሩን ከዐሊም ይማሩ።'));
+const k=page('pillars','የኢስላምና ኢማን ማዕዘናት','🕌');list(k,'የኢስላም 5',['ሸሃዳ','ሶላት','ዘካ','የረመዳን ጾም','ሐጅ (ለቻለ)']);list(k,'የኢማን 6',['በአላህ','በመላእክት','በመጽሐፍት','በመልእክተኞች','በመጨረሻው ቀን','በቀደር (መልካሙም ክፉውም)']);
+const u=page('umrah','የዑምራ ቅደም ተከተል','🕋');list(u,'ዑምራ',['ከሚቃት ኢሕራም መልበስና መነየት','ተልቢያ ማለት','ከዕባን 7 ጊዜ ጠዋፍ','ከመቃም ኢብራሂም ኋላ (ከተቻለ) 2 ረክዓ','በሶፋና መርዋ መካከል 7 ጊዜ ሰዕይ','ጸጉር መላጨት ወይም ማሳጠር']);
+const n=page('prophets','የነቢያት ታሪክ','📚');[['አደም','የመጀመሪያው ሰውና ነቢይ፤ ተውበት አድርገው ምህረት አገኙ።'],['ኑሕ','ሕዝባቸውን ለ950 ዓመት ጠሩ፤ በመርከብ ዳኑ።'],['ኢብራሂም','ለተውሒድ ጸኑ፤ ከእሳት ዳኑ፤ ከዕባን ከኢስማዒል ጋር ገነቡ።'],['ዩሱፍ','ከጉድጓድና ከእስር በኋላ ተከበሩ፤ ወንድሞቻቸውን ይቅር አሉ።'],['ሙሳ','በፊርዓውን ፊት ቆሙ፤ ባሕሩ ተከፈለላቸው።'],['ዩኑስ','በአሳ ነባሪ ሆድ ውስጥ አላህን ለምነው ዳኑ።'],['ዒሳ','ከመርየም ያለ አባት ተወለዱ፤ በአላህ ፈቃድ ተአምራት አሳዩ።']].forEach(x=>n.append(el('div','<b>'+x[0]+' (ዐ.ሰ)</b><p>'+x[1]+'</p>','hd')));
+const q=page('khatm','የቁርአን ኸትም','✅');let done=[];try{done=JSON.parse(localStorage.getItem('juz'))||[]}catch(e){}
+const sum=el('p','','hd'),g=el('div');g.style.cssText='display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem';const show=()=>sum.textContent=done.length+' ከ 30 ጁዝ ተቀርቷል';
+for(let j=1;j<=30;j++){const b=el('button',j);const set=()=>{const on=done.includes(j);b.setAttribute('aria-pressed',on);b.style.background=on?'#2e8b57':'';b.style.color=on?'#fff':''};b.onclick=()=>{done=done.includes(j)?done.filter(x=>x!==j):[...done,j];set();show();try{localStorage.setItem('juz',JSON.stringify(done))}catch(e){}};set();g.append(b)}q.append(sum,g);show();
+function route(){const h=location.hash.slice(1);ids.forEach(i=>document.getElementById(i).hidden=i!==h);if(ids.includes(h)){menu.hidden=true;menu.style.display='none';['hello','next','gs','gr'].forEach(i=>{const e=document.getElementById(i);if(e)e.hidden=true});scrollTo(0,0)}}
+addEventListener('hashchange',route);route()})();
+</script>
+<script>
+(()=>{const P=`አደም|2|አላህ ከአፈር ፈጠራቸው፤ ስሞችን አስተማራቸው፤ መላእክትም ሰገዱላቸው። ኢብሊስ በኩራት እምቢ አለ። ከዛፉ በልተው ወደ ምድር ወረዱ፤ ተውበት አድርገው ተማሩ።
+ኢድሪስ|19|እውነተኛና ነቢይ ተብለው ተወድሰዋል፤ አላህም ወደ ከፍተኛ ስፍራ አነሳቸው።
+ኑሕ|71|ሕዝባቸውን ለ950 ዓመት ሌትና ቀን ወደ ተውሒድ ጠሩ። ጥቂቶች ብቻ አመኑ። በአላህ ትእዛዝ መርከብ ሠሩ፤ ጎርፉ ሲመጣ አማኞቹ ዳኑ።
+ሁድ|11|ወደ ኃያላኑ የዓድ ሕዝብ ተላኩ። በኩራታቸው ስላስተባበሉ በኃይለኛ ነፋስ ጠፉ።
+ሷሊሕ|7|ወደ ሠሙድ ተላኩ። ምልክት የሆነችውን ግመል ሕዝቡ ስላረዷት ቅጣት ያዛቸው።
+ኢብራሂም|21|ጣዖታትን ተቃወሙ፤ ወደ እሳት ቢጣሉም እሳቱ ቀዝቃዛና ሰላም ሆነላቸው። ከልጃቸው ኢስማዒል ጋር ከዕባን ገነቡ።
+ሉጥ|11|ሕዝባቸውን ከጸያፍ ሥራ ከለከሉ። እምቢ ስላሉ ተቀጡ፤ ሉጥና አማኞች ቤተሰባቸው ዳኑ።
+ኢስማዒል|37|አባታቸው በሕልም እንዲያርዷቸው ሲታዘዙ በትዕግሥት ተቀበሉ። አላህም በታላቅ መሥዋዕት ተካቸው።
+ኢስሐቅ|37|ለኢብራሂምና ለሳራ በእርጅና የተበሰሩ ልጅና ነቢይ ናቸው።
+ያዕቁብ|12|የዩሱፍ አባት፤ ልጃቸውን ባጡ ጊዜ «መልካም ትዕግሥት» ብለው በአላህ ተስፋ አልቆረጡም።
+ዩሱፍ|12|ወንድሞቻቸው ጉድጓድ ጣሏቸው፤ በባርነት ተሸጡ፤ ያለ ጥፋት ታሰሩ። ሕልም በመፍታት ተለቀው የግብፅ ግምጃ ቤት ኃላፊ ሆኑ፤ ወንድሞቻቸውንም ይቅር አሉ።
+አዩብ|21|በበሽታና በኪሳራ ተፈተኑ፤ በትዕግሥት አላህን ለመኑ፤ አላህም ፈወሳቸው።
+ሹዐይብ|11|ወደ መድየን ተላኩ፤ በሚዛንና በመስፈሪያ ማጭበርበርን ከለከሉ።
+ሙሳ|28|በሕፃንነታቸው በወንዝ ተጥለው በፊርዓውን ቤት አደጉ። ነቢይ ሆነው ተመልሰው ፊርዓውንን ጠሩ፤ ባሕሩ ተከፍሎ የእስራኤል ልጆች ዳኑ። ተውራት ተሰጣቸው።
+ሃሩን|20|የሙሳ ወንድምና ረዳት ነቢይ፤ ሕዝቡ ወይፈን ሲያመልኩ አስጠነቀቁ።
+ዙልኪፍል|38|ከታጋሾችና ከመልካሞች ተብለው ተወድሰዋል።
+ዳውድ|38|ጃሉትን ገደሉ፤ ንግሥናና ዘቡር ተሰጣቸው፤ ተራሮችና ወፎች ከእርሳቸው ጋር ያወድሱ ነበር።
+ሱለይማን|27|ነፋስና ጅን ተገዝተውላቸዋል፤ የወፎችን ቋንቋ ያውቁ ነበር። የሰበእ ንግሥት በእርሳቸው ጥሪ ሰለመች።
+ኢልያስ|37|ሕዝባቸውን በዕል የተባለ ጣዖት ከማምለክ ከለከሉ።
+አልየሰዕ|38|ከመልካሞቹ ተብለው በቁርአን ተጠቅሰዋል።
+ዩኑስ|37|ከሕዝባቸው ተቆጥተው ሄዱ፤ አሳ ነባሪ ዋጣቸው። በጨለማ ውስጥ ተስቢህ አድርገው ዳኑ፤ ሕዝባቸውም አመኑ።
+ዘከርያ|19|በእርጅና ልጅ ለመኑ፤ አላህ የሕያን አበሰራቸው።
+የሕያ|19|በልጅነታቸው ጥበብ የተሰጣቸው፣ ለወላጆቻቸው በጎ የነበሩ ነቢይ።
+ዒሳ|19|ከመርየም ያለ አባት ተወለዱ፤ በሕፃንነታቸው ተናገሩ፤ ኢንጂል ተሰጣቸው። አልተገደሉም፤ አላህ ወደ ራሱ አነሳቸው።
+ሙሐመድ ﷺ|47|የነቢያት መደምደሚያ፤ በ40 ዓመታቸው ወሕይ ወረደላቸው፤ ቁርአንን ለዓለም አደረሱ።`.split('\n').map(x=>x.split('|'));
+const s=document.getElementById('prophets');s.innerHTML='<h2>የነቢያት ታሪክ</h2><p>አለይሂሙ ሰላም። ስም ሲነኩ ታሪኩ ይከፈታል።</p>';
+P.forEach(([n,su,t],i)=>{const d=document.createElement('details');d.innerHTML='<summary>'+(i+1)+'. '+n+'</summary><p style="color:var(--ink);text-align:start;line-height:1.9;padding-bottom:.6rem">'+t+'</p>';const b=document.createElement('button');b.textContent='📖 ሱራ '+su+'ን ክፈት';b.style.margin='0 0 1rem';
+b.onclick=()=>{location.hash='quran';const go=()=>{const r=document.querySelectorAll('#index .sr')[su-1];r?r.click():setTimeout(go,200)};setTimeout(go,200)};d.append(b);s.append(d)});
+const M={'ሸሃዳ':'ከአላህ በስተቀር አምላክ የለም፤ ሙሐመድ የአላህ መልእክተኛ ናቸው ብሎ መመስከር።','ሶላት':'በቀን አምስት ጊዜ በወቅቱ መስገድ።','ዘካ':'ኒሳብ ከደረሰ ገንዘብ 2.5% ለሚገባቸው መስጠት።','የረመዳን ጾም':'ከፈጅር እስከ መግሪብ መጾም።','ሐጅ (ለቻለ)':'አቅም ያለው በዕድሜው አንዴ።','በአላህ':'በጌትነቱ፣ በአምላክነቱ፣ በስሞቹና ባህሪያቱ ማመን።','በመላእክት':'ከብርሃን የተፈጠሩ የአላህ ታዛዥ ባሮች መሆናቸውን ማመን።','በመጽሐፍት':'ተውራት፣ ዘቡር፣ ኢንጂልና ቁርአን ከአላህ መውረዳቸውን ማመን፤ ቁርአን የመጨረሻውና የተጠበቀው ነው።','በመልእክተኞች':'ሁሉንም መቀበል፤ መደምደሚያው ሙሐመድ ﷺ ናቸው።','በመጨረሻው ቀን':'በትንሣኤ፣ በምርመራ፣ በጀነትና በእሳት ማመን።','በቀደር (መልካሙም ክፉውም)':'ሁሉም በአላህ ዕውቀትና ውሳኔ መሆኑን ማመን።'};
+document.querySelectorAll('#pillars li').forEach(li=>{const t=M[li.textContent];if(t)li.innerHTML='<b>'+li.textContent+'</b><br>'+t})})();
+</script>
 </body>
 </html>
